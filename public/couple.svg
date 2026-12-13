@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8d4cc"/><stop offset="1" stop-color="#f7f5ef"/></linearGradient>
+    <filter id="grain"><feTurbulence baseFrequency=".8" numOctaves="2" seed="4"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/><rect width="800" height="1000" filter="url(#grain)" opacity=".35"/>
+  <ellipse cx="400" cy="900" rx="330" ry="55" fill="#8c8b84" opacity=".18"/>
+  <g fill="#31312f" opacity=".92">
+    <circle cx="300" cy="330" r="95"/><path d="M200 400c55-45 145-45 200 0l80 410H120z"/>
+    <circle cx="510" cy="350" r="88"/><path d="M410 430c65-45 145-38 200 8l75 372H330z"/>
+  </g>
+  <g fill="none" stroke="#eeeae1" stroke-width="18" stroke-linecap="round">
+    <path d="M270 420c20 170 65 300 130 460"/><path d="M530 440c-25 170-62 300-130 440"/>
+  </g>
+  <g fill="#ece8df"><path d="M205 840h390l35 160H170z"/><path d="M240 770h320l45 230H195z"/></g>
+  <g fill="#3b3b38"><circle cx="300" cy="328" r="48"/><circle cx="510" cy="348" r="44"/></g>
+  <g fill="#d9d5ca"><path d="M260 300q40-75 86 0v78H260z"/><path d="M472 318q38-68 78 0v70h-78z"/></g>
+</svg>
