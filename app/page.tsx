@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { CalendarDays, Check, ChevronRight, Copy, Gift, Heart, House, MapPin, MessageCircle, Navigation, Volume2, VolumeX } from "lucide-react";
 import { wedding } from "@/content/wedding";
 
@@ -56,6 +57,39 @@ export default function Home() {
   }, [opened]);
 
   useEffect(() => {
+    if (!opened) return;
+
+    const elements = document.querySelectorAll<HTMLElement>(
+      ".section > .eyebrow, .section > .script-title, .section > .quran, .section > .section-copy, .section > .couple-grid, .section > .countdown, .section > .invitation-closing, .section > .timeline, .timeline article, .section > .event-card, .section > .calendar-actions, .section > .rsvp-card, .section > .wish-form, .section > .wish-list, .wish-list article, .section > .venue-card, .section > .map, .section > .maps-button, .section > .gift-card"
+    );
+    elements.forEach((element) => element.classList.add("scroll-reveal"));
+    const unrevealed = Array.from(elements).filter((element) => !element.classList.contains("is-visible"));
+
+    if (!("IntersectionObserver" in window)) {
+      unrevealed.forEach((element) => element.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
+    );
+
+    unrevealed.forEach((element, index) => {
+      element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 70}ms`);
+      observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, [opened, wishes.length]);
+
+  useEffect(() => {
     const update = () => {
       const target = new Date("2026-12-26T08:00:00+07:00").getTime();
       const distance = Math.max(0, target - Date.now());
@@ -66,7 +100,10 @@ export default function Home() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const scrollTo = (id: string) => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+  };
 
   const startMusic = async () => {
     const audio = musicRef.current;
@@ -173,9 +210,9 @@ export default function Home() {
           <p className="quran"><strong>{wedding.quran.reference}</strong><br />“{wedding.quran.text}”</p>
           <p className="section-copy">{wedding.invitation}</p>
           <div className="couple-grid">
-            <div><div className="monogram">I</div><h3>{wedding.bride}</h3><p>{wedding.brideChildOrder}, putri dari</p><strong>{wedding.brideParents}</strong></div>
+            <div className="couple-card"><Image className="couple-portrait" src="/karakter_perempuan.avif" alt={`Ilustrasi ${wedding.bride}`} width={740} height={740} /><h3>{wedding.bride}</h3><p>{wedding.brideChildOrder}, putri dari</p><strong>{wedding.brideParents}</strong></div>
             <b>&</b>
-            <div><div className="monogram">S</div><h3>{wedding.groom}</h3><p>{wedding.groomChildOrder}, putra dari</p><strong>{wedding.groomParents}</strong></div>
+            <div className="couple-card"><Image className="couple-portrait" src="/karakter_pria.avif" alt={`Ilustrasi ${wedding.groom}`} width={740} height={740} /><h3>{wedding.groom}</h3><p>{wedding.groomChildOrder}, putra dari</p><strong>{wedding.groomParents}</strong></div>
           </div>
           <div className="countdown">{[{ v: countdown.days, l: "Hari" }, { v: countdown.hours, l: "Jam" }, { v: countdown.minutes, l: "Menit" }].map((item) => <div key={item.l}><strong>{item.v}</strong><span>{item.l}</span></div>)}</div>
           <div className="invitation-closing"><p>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</p><h3>Turut Mengundang</h3><ul>{wedding.turutMengundang.map((family) => <li key={family}>{family}</li>)}</ul></div>
