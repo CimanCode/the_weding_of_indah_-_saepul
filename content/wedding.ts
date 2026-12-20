@@ -3,7 +3,7 @@ export const wedding = {
   bride: "Indah Puspitasari",
   groom: "Saepul Millah",
   brideNickname: "Indah",
-  groomNickname: "Sae",
+  groomNickname: "Saepul",
   brideChildOrder: "Putri pertama",
   groomChildOrder: "Putra pertama",
   dateIso: "2026-12-26",
@@ -14,14 +14,14 @@ export const wedding = {
   brideParents: "Ajat Sudrajat & Nina Amelia",
   groomParents: "Bahyudin & Ade Apriyani",
   invitation:
-    "Dengan rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.",
+    "Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk berkenan hadir di acara pernikahan kami.\n\nKehadiran serta doa restu Bapak/Ibu/Saudara/i akan menjadi kebahagiaan dan kehormatan bagi kami.",
   quran: {
     reference: "QS. Ar-Rum Ayat 21",
     text: "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.",
   },
   turutMengundang: [
-    "Keluarga Besar Pesantren Nurul Ihsan Cicalungku",
-    "Keluarga Besar Abah H. Sarip",
+    "Keluarga Besar Pesantren Nurul Ihsan Cicangkudu",
+    "Keluarga Besar Abah Pudin",
     "Keluarga Besar Abah Sarip",
     "Keluarga Besar Abah Domon (Almarhum)",
     "Keluarga Besar Ema Atikah (Almarhumah)",

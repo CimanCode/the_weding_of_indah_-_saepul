@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { CalendarDays, Check, ChevronRight, Copy, Gift, Heart, House, MapPin, MessageCircle, Navigation, Volume2, VolumeX } from "lucide-react";
+import { BookOpen, CalendarDays, Check, ChevronRight, Copy, Gift, Heart, House, MapPin, MessageCircle, Navigation, Volume2, VolumeX } from "lucide-react";
 import { wedding } from "@/content/wedding";
 
 type Wish = { id: number; name: string; message: string; date: string };
@@ -13,6 +13,7 @@ const navItems = [
   { id: "event", label: "Acara", icon: CalendarDays },
   { id: "rsvp", label: "Doa & RSVP", icon: MessageCircle },
   { id: "location", label: "Lokasi", icon: MapPin },
+  { id: "quran", label: "Ayat", icon: BookOpen },
 ];
 
 export default function Home() {
@@ -60,7 +61,7 @@ export default function Home() {
     if (!opened) return;
 
     const elements = document.querySelectorAll<HTMLElement>(
-      ".section > .eyebrow, .section > .script-title, .section > .quran, .section > .section-copy, .section > .couple-grid, .section > .countdown, .section > .invitation-closing, .section > .timeline, .timeline article, .section > .event-card, .section > .calendar-actions, .section > .rsvp-card, .section > .wish-form, .section > .wish-list, .wish-list article, .section > .venue-card, .section > .map, .section > .maps-button, .section > .gift-card"
+      ".section > .eyebrow, .section > .script-title, .section > .quran, .section > .quran-card, .section > .home-greeting-card, .section > .section-copy, .section > .couple-grid, .section > .countdown, .section > .invitation-closing, .section > .timeline, .timeline article, .section > .event-card, .section > .calendar-actions, .section > .rsvp-card, .section > .wish-form, .section > .wish-list, .wish-list article, .section > .venue-card, .section > .map, .section > .maps-button, .section > .gift-card"
     );
     elements.forEach((element) => element.classList.add("scroll-reveal"));
     const unrevealed = Array.from(elements).filter((element) => !element.classList.contains("is-visible"));
@@ -193,7 +194,11 @@ export default function Home() {
         <div className="cover-content">
           <p className="eyebrow">THE WEDDING OF</p>
           <p className="cover-date">{wedding.displayDate}</p>
-          <h1><span>{wedding.brideNickname}</span><em>And</em><span>{wedding.groomNickname}</span></h1>
+          <h1>
+            <span>{wedding.brideNickname}</span>
+            <em>&</em>
+            <span>{wedding.groomNickname}</span>
+          </h1>
           <div className="guest-card"><span>Kepada Yth.</span><strong>{guestName}</strong></div>
           <p className="cover-note">Mohon maaf apabila ada kesalahan pada penulisan nama / gelar</p>
           <button className="open-button" onClick={openInvitation}>Buka Undangan <ChevronRight size={17} /></button>
@@ -205,17 +210,27 @@ export default function Home() {
           <img className="home-background-image" src="/BACKGROUND.jpeg" alt="" />
           <div className="home-background-shade" />
           <img className="section-flower" src="/floral.svg" alt="" />
-          <p className="eyebrow">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
-          <h2 className="script-title">{wedding.couple}</h2>
-          <p className="quran"><strong>{wedding.quran.reference}</strong><br />“{wedding.quran.text}”</p>
-          <p className="section-copy">{wedding.invitation}</p>
+          <div className="home-greeting-card">
+            <p className="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <p className="eyebrow">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+            <p className="section-copy">{wedding.invitation}</p>
+          </div>
           <div className="couple-grid">
-            <div className="couple-card"><Image className="couple-portrait" src="/karakter_perempuan.avif" alt={`Ilustrasi ${wedding.bride}`} width={740} height={740} /><h3>{wedding.bride}</h3><p>{wedding.brideChildOrder}, putri dari</p><strong>{wedding.brideParents}</strong></div>
+            <div className="couple-card"><Image className="couple-portrait" src="/bu_indah.jpeg" alt={`Foto ${wedding.bride}`} width={768} height={1024} /><h3>{wedding.bride}</h3><p>{wedding.brideChildOrder}, putri dari</p><strong>{wedding.brideParents}</strong></div>
             <b>&</b>
-            <div className="couple-card"><Image className="couple-portrait" src="/karakter_pria.avif" alt={`Ilustrasi ${wedding.groom}`} width={740} height={740} /><h3>{wedding.groom}</h3><p>{wedding.groomChildOrder}, putra dari</p><strong>{wedding.groomParents}</strong></div>
+            <div className="couple-card"><Image className="couple-portrait" src="/a_saepul.jpeg" alt={`Foto ${wedding.groom}`} width={768} height={1024} /><h3>{wedding.groom}</h3><p>{wedding.groomChildOrder}, putra dari</p><strong>{wedding.groomParents}</strong></div>
           </div>
           <div className="countdown">{[{ v: countdown.days, l: "Hari" }, { v: countdown.hours, l: "Jam" }, { v: countdown.minutes, l: "Menit" }].map((item) => <div key={item.l}><strong>{item.v}</strong><span>{item.l}</span></div>)}</div>
           <div className="invitation-closing"><p>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</p><h3>Turut Mengundang</h3><ul>{wedding.turutMengundang.map((family) => <li key={family}>{family}</li>)}</ul></div>
+        </section>
+
+        <section id="quran" className="section quran-section">
+          <p className="eyebrow">Landasan Cinta</p>
+          <h2 className="script-title">QS. Ar-Rum Ayat 21</h2>
+          <div className="quran-card">
+            <p className="quran-verse">“{wedding.quran.text}”</p>
+            <strong>{wedding.quran.reference}</strong>
+          </div>
         </section>
 
         <section id="story" className="section story-section">
