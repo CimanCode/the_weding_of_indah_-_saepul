@@ -216,7 +216,7 @@ footer { background:#493735; }
 .home-section > .quran { width:min(100%,350px); padding:18px 17px; border:1px solid rgba(121,100,93,.28); background:rgba(255,251,242,.68); font-size:15px; }
 .home-section > .quran strong { display:inline-block; margin-bottom:7px; color:#684b49; font-style:normal; }
 .home-section > .section-copy { width:min(100%,350px); margin:12px auto; padding:15px 16px; border-left:2px solid #b69c8d; background:rgba(255,251,242,.66); font-size:15px; line-height:1.65; text-align:left; }
-.home-greeting-card { width:min(100%,360px); margin:0 auto 25px; padding:clamp(22px,6vw,32px) clamp(18px,5vw,26px); border:1px solid rgba(119,131,154,.5); border-radius:24px; background:rgba(230,233,240,.9); box-shadow:0 14px 36px rgba(38,50,73,.14); text-align:center; backdrop-filter:blur(8px); }
+.home-greeting-card { width:min(100%,360px); margin:0 auto 25px; padding:clamp(22px,6vw,32px) clamp(18px,5vw,26px); border:1px solid rgba(119,131,154,.5); border-radius:24px; background:rgba(255,250,242,.9); box-shadow:0 14px 36px rgba(105,75,73,.14); text-align:center; backdrop-filter:blur(8px); }
 .bismillah { margin:0 0 20px; color:var(--ink); font-family:"Times New Roman",serif; font-size:clamp(25px,7vw,32px); line-height:1.7; }
 .home-greeting-card > .eyebrow { margin-bottom:14px; color:var(--denim-accent); font-size:10px; letter-spacing:.12em; }
 .home-greeting-card > .section-copy { width:100%; max-width:320px; margin:0 auto; padding:0; border:0; background:transparent; color:var(--ink); font-size:16px; line-height:1.8; text-align:center; }
@@ -225,7 +225,7 @@ footer { background:#493735; }
 .monogram { width:48px; height:48px; margin-bottom:9px; font-size:29px; }
 .couple-card { display:flex; flex-direction:column; align-items:center; }
 .couple-portrait { display:block; width:100%; height:clamp(260px,72vw,330px); margin:0 auto 13px; border:1px solid #e0d1c5; border-radius:16px; background:#fffaf1; object-fit:cover; object-position:center 25%; }
-.couple-feature-photo { display:block; width:min(100%,320px); height:auto; margin:0 auto 12px; border:1px solid var(--denim-border); border-radius:20px; box-shadow:0 12px 30px rgba(38,50,73,.14); }
+.couple-feature-photo { display:block; width:min(100%,320px); height:auto; margin:0 auto 12px; border:1px solid var(--denim-border); border-radius:20px; box-shadow:0 12px 30px rgba(105,75,73,.14); }
 .couple-grid h3 { font-size:16px; line-height:1.2; }
 .couple-grid p { line-height:1.45; }
 .couple-grid strong { font-size:11px; }
@@ -233,7 +233,7 @@ footer { background:#493735; }
 .countdown div { width:76px; min-height:66px; }
 .invitation-closing { width:min(100%,350px); margin:25px auto 0; padding:19px 16px; border:1px solid #e0d1c5; background:rgba(255,251,242,.82); }
 .quran-section { min-height:70vh; display:flex; flex-direction:column; justify-content:center; align-items:center; }
-.quran-card { width:min(100%,420px); padding:clamp(24px,7vw,38px); border:1px solid var(--denim-border); border-radius:26px; background:var(--denim-surface); box-shadow:0 14px 36px rgba(38,50,73,.12); }
+.quran-card { width:min(100%,420px); padding:clamp(24px,7vw,38px); border:1px solid var(--denim-border); border-radius:26px; background:var(--denim-surface); box-shadow:0 14px 36px rgba(105,75,73,.12); }
 .quran-card .quran-verse { margin:0 0 22px; color:var(--ink); font-size:17px; line-height:1.9; }
 .quran-card > strong { color:var(--denim-accent); font-family:Arial,sans-serif; font-size:12px; letter-spacing:.08em; }
 .story-section { padding-top:76px; }
@@ -288,14 +288,14 @@ footer { background:#493735; }
 }
 
 :root {
-  --paper:#989eb0;
-  --ink:#263249;
-  --sage:#435773;
-  --muted:#56647b;
-  --denim-surface:#e6e9f0;
-  --denim-surface-strong:#d9deea;
-  --denim-border:#77839a;
-  --denim-accent:#3f526f;
+  --paper:#f8f3e9;
+  --ink:#352d2b;
+  --sage:#806967;
+  --muted:#857c72;
+  --denim-surface:#fffaf2;
+  --denim-surface-strong:#fbf7ee;
+  --denim-border:#d8c6b9;
+  --denim-accent:#684b49;
 }
 body,.site-shell,.cover,.section,.home-section { background-color:var(--paper); color:var(--ink); }
 .cover::after { background:var(--paper); }
@@ -325,10 +325,10 @@ body,.site-shell,.cover,.section,.home-section { background-color:var(--paper); 
   border-color:var(--denim-border);
   background-color:var(--denim-surface);
   color:var(--ink);
-  box-shadow:0 6px 22px rgba(38,50,73,.09);
+  box-shadow:0 6px 22px rgba(105,75,73,.09);
 }
-.home-background-shade { background:rgba(152,158,176,.92); }
-.home-greeting-card,.quran-card { border-color:var(--denim-border); background:rgba(230,233,240,.92); color:var(--ink); }
+.home-background-shade { background:rgba(251,247,238,.92); }
+.home-greeting-card,.quran-card { border-color:var(--denim-border); background:rgba(255,250,242,.92); color:var(--ink); }
 .home-greeting-card > .section-copy { border:0; background:transparent; color:var(--ink); text-align:center; }
 .cover-content { padding:clamp(24px,6vh,60px) 28px clamp(24px,5vh,48px); }
 .cover h1 {
@@ -351,7 +351,7 @@ body,.site-shell,.cover,.section,.home-section { background-color:var(--paper); 
 .wish-list article,.venue-card,.gift-card,.gift-address,.gift-account,
 .guest-card,.admin-stat-grid article,.admin-panel,.admin-login-card {
   border-radius:24px;
-  box-shadow:0 12px 30px rgba(38,50,73,.1);
+  box-shadow:0 12px 30px rgba(105,75,73,.1);
 }
 .home-greeting-card { margin-bottom:30px; }
 .couple-grid > .couple-card { padding:20px; }
@@ -398,12 +398,12 @@ body,.site-shell,.cover,.section,.home-section { background-color:var(--paper); 
 .countdown div,.event-card strong,.primary-button,.maps-button,
 .cover .open-button,.footer {
   background:var(--denim-accent);
-  color:#f6f7fa;
+  color:#fffaf2;
 }
-.timeline-dot { background:var(--denim-accent); color:#f6f7fa; }
-.countdown span,footer span { color:#dce1ea; }
+.timeline-dot { background:var(--denim-accent); color:#fffaf2; }
+.countdown span,footer span { color:#eadfd2; }
 .event-section {
-  background-image:url("/floral.svg"),url("/floral.svg"),linear-gradient(rgba(152,158,176,.92),rgba(152,158,176,.92)),url("/couple.svg");
+  background-image:url("/floral.svg"),url("/floral.svg"),linear-gradient(rgba(251,247,238,.92),rgba(251,247,238,.92)),url("/couple.svg");
 }
 .calendar-actions button,.calendar-actions a,.status-grid button,
 .rsvp-card select,.wish-form input,.wish-form textarea,.venue-card button,
@@ -413,17 +413,17 @@ body,.site-shell,.cover,.section,.home-section { background-color:var(--paper); 
   background-color:var(--denim-surface-strong);
   color:var(--ink);
 }
-.status-grid button.selected { background:#b9c3d5; color:var(--ink); }
+.status-grid button.selected { background:#d6c8b8; color:var(--ink); }
 .whatsapp-button { border-color:var(--denim-border); color:var(--denim-accent); }
 .bottom-nav,.music-control,.music-error {
-  background:rgba(230,233,240,.97);
+  background:rgba(255,250,242,.97);
   color:var(--ink);
 }
 .bottom-nav button { color:var(--muted); }
 .bottom-nav button.active,.music-control { color:var(--denim-accent); }
-.bottom-nav button.active svg { fill:#3f526f22; }
+.bottom-nav button.active svg { fill:#684b4922; }
 .music-error { color:var(--ink); }
-footer { background:var(--denim-accent); color:#f6f7fa; }
+footer { background:var(--denim-accent); color:#fffaf2; }
 .admin-page {
   --admin-green:var(--ink);
   --admin-sage:var(--denim-accent);
@@ -440,11 +440,11 @@ footer { background:var(--denim-accent); color:#f6f7fa; }
   background:var(--denim-surface);
   color:var(--ink);
 }
-.admin-tabs button.selected,.admin-primary { background:var(--denim-accent); color:#f6f7fa; }
+.admin-tabs button.selected,.admin-primary { background:var(--denim-accent); color:#fffaf2; }
 .admin-login-card h1,.admin-header h1,.admin-panel-heading h2,
 .admin-stat-grid article strong,.admin-wishes header strong { color:var(--ink); }
 .admin-alert { background:var(--denim-surface-strong); }
-.admin-wishes article.hidden { background:#d9deea; }
+.admin-wishes article.hidden { background:#fbf7ee; }
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth; }
 }
