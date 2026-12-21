@@ -215,10 +215,17 @@ export default function Home() {
             <p className="eyebrow">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
             <p className="section-copy">{wedding.invitation}</p>
           </div>
+          <Image
+            className="couple-feature-photo"
+            src="/indah-saepul-together.jpeg"
+            alt={`Foto bersama ${wedding.bride} dan ${wedding.groom}`}
+            width={768}
+            height={1153}
+          />
           <div className="couple-grid">
-            <div className="couple-card"><Image className="couple-portrait" src="/bu_indah.jpeg" alt={`Foto ${wedding.bride}`} width={768} height={1024} /><h3>{wedding.bride}</h3><p>{wedding.brideChildOrder}, putri dari</p><strong>{wedding.brideParents}</strong></div>
+            <div className="couple-card"><h3>{wedding.bride}</h3><p>{wedding.brideChildOrder}, putri dari</p><strong>{wedding.brideParents}</strong></div>
             <b>&</b>
-            <div className="couple-card"><Image className="couple-portrait" src="/a_saepul.jpeg" alt={`Foto ${wedding.groom}`} width={768} height={1024} /><h3>{wedding.groom}</h3><p>{wedding.groomChildOrder}, putra dari</p><strong>{wedding.groomParents}</strong></div>
+            <div className="couple-card"><h3>{wedding.groom}</h3><p>{wedding.groomChildOrder}, putra dari</p><strong>{wedding.groomParents}</strong></div>
           </div>
           <div className="countdown">{[{ v: countdown.days, l: "Hari" }, { v: countdown.hours, l: "Jam" }, { v: countdown.minutes, l: "Menit" }].map((item) => <div key={item.l}><strong>{item.v}</strong><span>{item.l}</span></div>)}</div>
           <div className="invitation-closing"><p>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</p><h3>Turut Mengundang</h3><ul>{wedding.turutMengundang.map((family) => <li key={family}>{family}</li>)}</ul></div>

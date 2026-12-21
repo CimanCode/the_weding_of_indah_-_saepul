@@ -225,6 +225,7 @@ footer { background:#493735; }
 .monogram { width:48px; height:48px; margin-bottom:9px; font-size:29px; }
 .couple-card { display:flex; flex-direction:column; align-items:center; }
 .couple-portrait { display:block; width:100%; height:clamp(260px,72vw,330px); margin:0 auto 13px; border:1px solid #e0d1c5; border-radius:16px; background:#fffaf1; object-fit:cover; object-position:center 25%; }
+.couple-feature-photo { display:block; width:min(100%,320px); height:auto; margin:0 auto 12px; border:1px solid var(--denim-border); border-radius:20px; box-shadow:0 12px 30px rgba(38,50,73,.14); }
 .couple-grid h3 { font-size:16px; line-height:1.2; }
 .couple-grid p { line-height:1.45; }
 .couple-grid strong { font-size:11px; }
